@@ -36,10 +36,10 @@ export interface RolesResponse {
     isLoading: boolean;
     error: string | null;
     fetchRoles: (page?: number, perPage?: number) => Promise<void>;
-    getRoleById: (id: number) => Promise<RoleData | null>;
+    getRoleById: (id: string | number) => Promise<RoleData | null>;
     createRole: (payload: CreateRolePayload) => Promise<RoleData>;
-    updateRole: (id: number, payload: UpdateRolePayload) => Promise<RoleData>;
-    deleteRole: (id: number) => Promise<void>;
+    updateRole: (id: string | number, payload: UpdateRolePayload) => Promise<RoleData>;
+    deleteRole: (id: string | number) => Promise<void>;
 }
 
 export function useRoles(): RolesResponse {
@@ -79,7 +79,7 @@ export function useRoles(): RolesResponse {
         }
     }, []);
 
-    const getRoleById = useCallback(async (id: number): Promise<RoleData | null> => {
+    const getRoleById = useCallback(async (id: string | number): Promise<RoleData | null> => {
         setIsLoading(true);
         setError(null);
         try {
@@ -123,7 +123,7 @@ export function useRoles(): RolesResponse {
     );
 
     const updateRole = useCallback(
-        async (id: number, payload: UpdateRolePayload): Promise<RoleData> => {
+        async (id: string | number, payload: UpdateRolePayload): Promise<RoleData> => {
             setIsLoading(true);
             setError(null);
             try {
@@ -149,7 +149,7 @@ export function useRoles(): RolesResponse {
     );
 
     const deleteRole = useCallback(
-        async (id: number) => {
+        async (id: string | number) => {
             setIsLoading(true);
             setError(null);
             try {

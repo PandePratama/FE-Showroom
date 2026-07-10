@@ -48,10 +48,10 @@ export interface BranchesResponse {
     isLoading: boolean;
     error: string | null;
     fetchBranches: (page?: number, perPage?: number) => Promise<void>;
-    getBranchById: (id: number) => Promise<BranchData | null>;
+    getBranchById: (id: string | number) => Promise<BranchData | null>;
     createBranch: (payload: CreateBranchPayload) => Promise<BranchData>;
-    updateBranch: (id: number, payload: UpdateBranchPayload) => Promise<BranchData>;
-    deleteBranch: (id: number) => Promise<void>;
+    updateBranch: (id: string | number, payload: UpdateBranchPayload) => Promise<BranchData>;
+    deleteBranch: (id: string | number) => Promise<void>;
 }
 
 export function useBranches(): BranchesResponse {
@@ -91,7 +91,7 @@ export function useBranches(): BranchesResponse {
         }
     }, []);
 
-    const getBranchById = useCallback(async (id: number): Promise<BranchData | null> => {
+    const getBranchById = useCallback(async (id: string | number): Promise<BranchData | null> => {
         setIsLoading(true);
         setError(null);
         try {
@@ -135,7 +135,7 @@ export function useBranches(): BranchesResponse {
     );
 
     const updateBranch = useCallback(
-        async (id: number, payload: UpdateBranchPayload): Promise<BranchData> => {
+        async (id: string | number, payload: UpdateBranchPayload): Promise<BranchData> => {
             setIsLoading(true);
             setError(null);
             try {
@@ -161,7 +161,7 @@ export function useBranches(): BranchesResponse {
     );
 
     const deleteBranch = useCallback(
-        async (id: number) => {
+        async (id: string | number) => {
             setIsLoading(true);
             setError(null);
             try {

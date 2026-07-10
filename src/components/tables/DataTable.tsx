@@ -21,14 +21,14 @@ export interface ColumnConfig<T> {
     sortable?: boolean;
 }
 
-export interface DataTableProps<T extends { id: number }> {
+export interface DataTableProps<T extends { id: string | number }> {
     data: T[];
     columns: ColumnConfig<T>[];
     isLoading: boolean;
     error: string | null;
     onRefresh: () => void;
-    onDelete: (id: number) => Promise<void>;
-    editHref: (id: number) => string;
+    onDelete: (id: string | number) => Promise<void>;
+    editHref: (id: string | number) => string;
     searchableFields: (keyof T)[];
     addButtonText: string;
     addButtonHref: string;
@@ -41,7 +41,7 @@ export interface DataTableProps<T extends { id: number }> {
     showActions?: boolean;
 }
 
-export default function DataTable<T extends { id: number }>({
+export default function DataTable<T extends { id: string | number }>({
     data,
     columns,
     isLoading,
@@ -76,7 +76,7 @@ export default function DataTable<T extends { id: number }>({
         setFilteredData(filtered);
     }, [data, searchTerm, searchableFields]);
 
-    const handleDelete = async (id: number) => {
+    const handleDelete = async (id: string | number) => {
         if (!confirm(deleteConfirmMessage)) {
             return;
         }

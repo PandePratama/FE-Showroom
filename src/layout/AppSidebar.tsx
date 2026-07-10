@@ -75,6 +75,10 @@ const inventoryItems: NavItem[] = [
         name: "Merek",
         path: "/product/brands",
       },
+      {
+        name: "Model Mobil",
+        path: "/product/car-models",
+      },
     ],
   },
   {

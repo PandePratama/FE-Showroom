@@ -1,6 +1,15 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  images: {
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "pub-adcac96151514ef3a6d718faf21bef00.r2.dev",
+        pathname: "/images/**",
+      },
+    ],
+  },
   async rewrites() {
     return [
       {

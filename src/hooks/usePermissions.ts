@@ -34,10 +34,10 @@ export interface PermissionsResponse {
     isLoading: boolean;
     error: string | null;
     fetchPermissions: (page?: number, perPage?: number) => Promise<void>;
-    getPermissionById: (id: number) => Promise<PermissionData | null>;
+    getPermissionById: (id: string | number) => Promise<PermissionData | null>;
     createPermission: (payload: CreatePermissionPayload) => Promise<PermissionData>;
-    updatePermission: (id: number, payload: UpdatePermissionPayload) => Promise<PermissionData>;
-    deletePermission: (id: number) => Promise<void>;
+    updatePermission: (id: string | number, payload: UpdatePermissionPayload) => Promise<PermissionData>;
+    deletePermission: (id: string | number) => Promise<void>;
 }
 
 export function usePermissions(): PermissionsResponse {
@@ -77,7 +77,7 @@ export function usePermissions(): PermissionsResponse {
         }
     }, []);
 
-    const getPermissionById = useCallback(async (id: number): Promise<PermissionData | null> => {
+    const getPermissionById = useCallback(async (id: string | number): Promise<PermissionData | null> => {
         setIsLoading(true);
         setError(null);
         try {
@@ -121,7 +121,7 @@ export function usePermissions(): PermissionsResponse {
     );
 
     const updatePermission = useCallback(
-        async (id: number, payload: UpdatePermissionPayload): Promise<PermissionData> => {
+        async (id: string | number, payload: UpdatePermissionPayload): Promise<PermissionData> => {
             setIsLoading(true);
             setError(null);
             try {
@@ -149,7 +149,7 @@ export function usePermissions(): PermissionsResponse {
     );
 
     const deletePermission = useCallback(
-        async (id: number) => {
+        async (id: string | number) => {
             setIsLoading(true);
             setError(null);
             try {

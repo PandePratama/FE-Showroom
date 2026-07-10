@@ -44,10 +44,10 @@ export interface UsersResponse {
     isLoading: boolean;
     error: string | null;
     fetchUsers: (page?: number, perPage?: number, search?: string) => Promise<void>;
-    getUserById: (id: number) => Promise<UserData | null>;
+    getUserById: (id: string | number) => Promise<UserData | null>;
     createUser: (payload: CreateUserPayload) => Promise<UserData>;
-    updateUser: (id: number, payload: UpdateUserPayload) => Promise<UserData>;
-    deleteUser: (id: number) => Promise<void>;
+    updateUser: (id: string | number, payload: UpdateUserPayload) => Promise<UserData>;
+    deleteUser: (id: string | number) => Promise<void>;
 }
 
 export function useUsers(): UsersResponse {
@@ -90,7 +90,7 @@ export function useUsers(): UsersResponse {
         }
     }, []);
 
-    const getUserById = useCallback(async (id: number): Promise<UserData | null> => {
+    const getUserById = useCallback(async (id: string | number): Promise<UserData | null> => {
         setIsLoading(true);
         setError(null);
         try {
@@ -134,7 +134,7 @@ export function useUsers(): UsersResponse {
     );
 
     const updateUser = useCallback(
-        async (id: number, payload: UpdateUserPayload): Promise<UserData> => {
+        async (id: string | number, payload: UpdateUserPayload): Promise<UserData> => {
             setIsLoading(true);
             setError(null);
             try {
@@ -160,7 +160,7 @@ export function useUsers(): UsersResponse {
     );
 
     const deleteUser = useCallback(
-        async (id: number) => {
+        async (id: string | number) => {
             setIsLoading(true);
             setError(null);
             try {

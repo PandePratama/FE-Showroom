@@ -30,6 +30,7 @@ interface TableCellProps {
   isHeader?: boolean; // If true, renders as <th>, otherwise <td>
   className?: string; // Optional className for styling
   style?: React.CSSProperties; // Optional inline styles
+  colSpan?: number; // Optional column span
 }
 
 // Table Component
@@ -58,9 +59,10 @@ const TableCell: React.FC<TableCellProps> = ({
   isHeader = false,
   className,
   style,
+  colSpan,
 }) => {
   const CellTag = isHeader ? "th" : "td";
-  return <CellTag className={` ${className}`} style={style}>{children}</CellTag>;
+  return <CellTag className={` ${className}`} style={style} colSpan={colSpan}>{children}</CellTag>;
 };
 
 export { Table, TableHeader, TableBody, TableRow, TableCell };
