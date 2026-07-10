@@ -57,31 +57,19 @@ export default function PermissionForm({ mode, permissionId }: PermissionFormPro
         }
     }, [mode, permissionId, getPermissionById]);
 
-    // Auto-generate slug from name
-    const generateSlug = (text: string) => {
-        return text
-            .toLowerCase()
-            .trim()
-            .replace(/\s+/g, "-")
-            .replace(/[^\w-]/g, "");
-    };
-
     const handleNameChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        const value = e.target.value;
         setForm((prev) => ({
             ...prev,
-            name: value,
-            slug: generateSlug(value),
+            name: e.target.value,
         }));
         setError(null);
         setSuccessMessage(null);
     };
 
     const handleSlugChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        const value = e.target.value;
         setForm((prev) => ({
             ...prev,
-            slug: generateSlug(value),
+            slug: e.target.value,
         }));
         setError(null);
         setSuccessMessage(null);
@@ -202,7 +190,7 @@ export default function PermissionForm({ mode, permissionId }: PermissionFormPro
                             disabled={isLoading}
                         />
                         <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                            Permission name will auto-generate the slug
+                            Nama permission / hak akses
                         </p>
                     </div>
 
@@ -221,7 +209,7 @@ export default function PermissionForm({ mode, permissionId }: PermissionFormPro
                             disabled={isLoading}
                         />
                         <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                            Unique identifier for the permission (auto-generated from name)
+                            Unique identifier for the permission (gunakan format: module.action, contoh: users.read)
                         </p>
                     </div>
 
