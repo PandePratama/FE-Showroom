@@ -15,6 +15,10 @@ export interface UserData {
         id: number;
         name: string;
     }[];
+    branches?: {
+        id: number;
+        name: string;
+    }[];
 }
 
 export interface CreateUserPayload {
@@ -24,6 +28,7 @@ export interface CreateUserPayload {
     phone?: string;
     is_active?: boolean;
     roles?: number[];
+    branches?: number[];
 }
 
 export interface UpdateUserPayload {
@@ -33,6 +38,7 @@ export interface UpdateUserPayload {
     phone?: string;
     is_active?: boolean;
     roles?: number[];
+    branches?: number[];
 }
 
 export interface UsersResponse {
