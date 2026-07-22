@@ -551,6 +551,7 @@ await axios.post(`${API_BASE}/products/${productUuid}/images`, formData, {
 Berdasarkan query parameters yang didukung backend, filter yang bisa dibuat:
 
 ```
+Branch      → dropdown dari GET /branches
 Brand       → dropdown dari GET /brands
 Car Model   → dropdown dari GET /car-models?brand_id=...
 Transmisi   → radio: manual / automatic / all
@@ -560,4 +561,79 @@ Harga       → range input: price_min - price_max
 Status      → select: draft / published / archived
 Featured    → toggle
 Search      → text input
+```
+
+---
+
+## 6. Branch → Product Relationship
+
+Setiap **Product** wajib terikat ke **1 Branch** (cabang). Tidak ada produk yang tidak memiliki cabang.
+
+### 6.1 Alur Landing Page
+
+```
+User buka halaman landing page
+        ↓
+GET /banners/active        → tampilkan banner
+GET /company-profile       → tampilkan info perusahaan
+GET /branches              → tampilkan daftar cabang
+        ↓
+User pilih cabang
+        ↓
+GET /products?branch_id={branch_id}&publish_status=published
+        ↓
+Tampilkan daftar mobil di cabang tersebut
+```
+
+### 6.2 Filter Product by Branch
+
+```
+GET /products?branch_id=1&publish_status=published&per_page=12
+```
+
+### 6.3 Landing Page — Default (Semua Cabang)
+
+Untuk landing page, bisa tidak mengirim `branch_id` agar menampilkan semua produk:
+
+```
+GET /products?publish_status=published&featured=true
+```
+
+Response `branch` di setiap produk bisa digunakan untuk menampilkan label cabang:
+
+```json
+{
+  "title": "Toyota Fortuner 2020",
+  "price": 450000000,
+  "branch": {
+    "id": 1,
+    "code": "JKT01",
+    "name": "Jakarta Pusat",
+    "city": "Jakarta Pusat"
+  }
+}
+```
+
+### 6.4 Dashboard Admin — Filter by Branch
+
+Admin membuat produk dan memilih cabang dari dropdown:
+
+```
+Step 1: GET /branches → populate dropdown branch
+Step 2: User pilih branch
+Step 3: GET /car-models?brand_id=... → populate dropdown model (jika brand sudah dipilih)
+Step 4: Submit form → POST /products dengan branch_id terisi
+```
+
+### 6.5 Contoh: Tampilkan Produk per Cabang di Halaman Cabang
+
+```js
+// Halaman detail cabang — hanya tampilkan produk cabang tersebut
+async function getBranchProducts(branchId) {
+  const res = await fetch(`${API_BASE}/products?branch_id=${branchId}&publish_status=published&per_page=20`, {
+    credentials: 'include',
+  });
+  const json = await res.json();
+  return json.data;
+}
 ```

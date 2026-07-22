@@ -264,7 +264,7 @@ export default function ProductForm({ mode, productUuid }: ProductFormProps) {
                 <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
                     <div>
                         <Label>Cabang <span className="text-red-500">*</span></Label>
-                        <Select options={[{ label: "-- Pilih Cabang --", value: "" }, ...branches.map((b) => ({ label: `${b.name} (${b.code})`, value: String(b.id) }))]} value={form.branch_id} onChange={handleSelectChange("branch_id")} disabled={isLoading} />
+                        <Select options={[{ label: "-- Pilih Cabang --", value: "" }, ...branches.map((b) => ({ label: b.name, value: String(b.id) }))]} value={form.branch_id} onChange={handleSelectChange("branch_id")} disabled={isLoading} />
                     </div>
                     <div>
                         <Label>Merek <span className="text-red-500">*</span></Label>

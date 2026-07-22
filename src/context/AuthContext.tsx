@@ -44,7 +44,17 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
-    checkAuth();
+    const isAdminRoute = typeof window !== "undefined" && (
+      window.location.pathname.startsWith("/user-management") ||
+      window.location.pathname.startsWith("/product") ||
+      window.location.pathname.startsWith("/cms") ||
+      window.location.pathname.startsWith("/login")
+    );
+    if (isAdminRoute) {
+      checkAuth();
+    } else {
+      setIsLoading(false);
+    }
   }, [checkAuth]);
 
   const login = async (email: string, password: string) => {
@@ -54,7 +64,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
       if (response.success && response.data) {
         setUser(response.data.user);
-        router.push("/");
+        router.push("/dashboard");
       } else {
         throw new Error(response.message || "Login failed");
       }

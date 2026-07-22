@@ -6,6 +6,7 @@ import Button from "@/components/ui/button/Button";
 import Input from "@/components/form/input/InputField";
 import ProductTable from "@/components/tables/ProductTableGeneric";
 import { useBrands } from "@/hooks/useBrands";
+import { useBranches } from "@/hooks/useBranches";
 import { useProducts } from "@/hooks/useProducts";
 
 export default function ProductListPage() {
@@ -15,8 +16,10 @@ export default function ProductListPage() {
     const [filterTransmission, setFilterTransmission] = useState("");
     const [filterFuel, setFilterFuel] = useState("");
     const [filterStatus, setFilterStatus] = useState("");
+    const [filterBranch, setFilterBranch] = useState("");
 
     const { brands } = useBrands();
+    const { branches } = useBranches();
     const { fetchProducts, isLoading } = useProducts();
 
     const applyFilters = () => {
@@ -26,6 +29,7 @@ export default function ProductListPage() {
         if (filterTransmission) filters.transmission = filterTransmission;
         if (filterFuel) filters.fuel_type = filterFuel;
         if (filterStatus) filters.publish_status = filterStatus;
+        if (filterBranch) filters.branch_id = filterBranch;
         fetchProducts(1, 10, filters);
     };
 
@@ -124,9 +128,22 @@ export default function ProductListPage() {
                                                 <option value="archived">Archived</option>
                                             </select>
                                         </div>
+                                        <div>
+                                            <label className="mb-2 block text-sm font-medium">Cabang</label>
+                                            <select
+                                                value={filterBranch}
+                                                onChange={(e) => setFilterBranch(e.target.value)}
+                                                className="h-11 w-full rounded-lg border border-gray-300 bg-transparent px-4 text-sm dark:border-gray-700 dark:bg-gray-900"
+                                            >
+                                                <option value="">Semua Cabang</option>
+                                                {branches.map((b) => (
+                                                    <option key={b.id} value={b.id}>{b.name} ({b.code})</option>
+                                                ))}
+                                            </select>
+                                        </div>
                                         <div className="flex gap-2">
                                             <Button size="sm" onClick={applyFilters} disabled={isLoading}>Apply</Button>
-                                            <Button size="sm" variant="outline" onClick={() => { setFilterBrand(""); setFilterTransmission(""); setFilterFuel(""); setFilterStatus(""); setSearch(""); fetchProducts(1, 10); }}>Reset</Button>
+                                            <Button size="sm" variant="outline" onClick={() => { setFilterBrand(""); setFilterTransmission(""); setFilterFuel(""); setFilterStatus(""); setFilterBranch(""); setSearch(""); fetchProducts(1, 10); }}>Reset</Button>
                                         </div>
                                     </div>
                                 </div>

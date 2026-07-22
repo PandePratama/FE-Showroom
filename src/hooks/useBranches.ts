@@ -5,35 +5,48 @@ import { apiClient, ApiError } from "@/lib/api";
 
 export interface BranchData {
     id: number;
-    name: string;
     code: string;
-    address: string;
+    name: string;
+    address: string | null;
     city: string;
     province: string;
-    phone?: string;
-    email?: string;
+    postal_code: string | null;
+    latitude: number | null;
+    longitude: number | null;
+    google_maps: string | null;
+    phone: string | null;
+    email: string | null;
+    image_url: string | null;
     is_active: boolean;
     created_at: string;
     updated_at: string;
 }
 
 export interface CreateBranchPayload {
-    name: string;
     code: string;
-    address: string;
+    name: string;
     city: string;
     province: string;
+    address?: string;
+    postal_code?: string;
+    latitude?: number;
+    longitude?: number;
+    google_maps?: string;
     phone?: string;
     email?: string;
     is_active?: boolean;
 }
 
 export interface UpdateBranchPayload {
-    name?: string;
     code?: string;
-    address?: string;
+    name?: string;
     city?: string;
     province?: string;
+    address?: string;
+    postal_code?: string;
+    latitude?: number;
+    longitude?: number;
+    google_maps?: string;
     phone?: string;
     email?: string;
     is_active?: boolean;
@@ -49,9 +62,23 @@ export interface BranchesResponse {
     error: string | null;
     fetchBranches: (page?: number, perPage?: number) => Promise<void>;
     getBranchById: (id: string | number) => Promise<BranchData | null>;
-    createBranch: (payload: CreateBranchPayload) => Promise<BranchData>;
-    updateBranch: (id: string | number, payload: UpdateBranchPayload) => Promise<BranchData>;
+    createBranch: (formData: FormData) => Promise<BranchData>;
+    updateBranch: (id: string | number, formData: FormData) => Promise<BranchData>;
     deleteBranch: (id: string | number) => Promise<void>;
+}
+
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "/api/v1";
+
+async function multipartRequest<T>(endpoint: string, formData: FormData, method: "POST" | "PUT"): Promise<T> {
+    formData.append("_method", method);
+    const res = await fetch(`${API_URL}${endpoint}`, {
+        method: "POST",
+        credentials: "include",
+        body: formData,
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.message || "Request failed");
+    return data.data;
 }
 
 export function useBranches(): BranchesResponse {
@@ -111,21 +138,16 @@ export function useBranches(): BranchesResponse {
     }, []);
 
     const createBranch = useCallback(
-        async (payload: CreateBranchPayload): Promise<BranchData> => {
+        async (formData: FormData): Promise<BranchData> => {
             setIsLoading(true);
             setError(null);
             try {
-                const response = await apiClient.post<BranchData>("/branches", payload);
-
-                if (response.success && response.data) {
-                    await fetchBranches(page, per_page);
-                    return response.data;
-                }
-
-                throw new ApiError(response);
+                const result = await multipartRequest<BranchData>("/branches", formData, "POST");
+                await fetchBranches(page, per_page);
+                return result;
             } catch (err) {
-                const errorMessage = err instanceof ApiError ? err.response.message : (err instanceof Error ? err.message : "Failed to create branch");
-                setError(errorMessage);
+                const msg = err instanceof Error ? err.message : "Failed to create branch";
+                setError(msg);
                 throw err;
             } finally {
                 setIsLoading(false);
@@ -135,23 +157,16 @@ export function useBranches(): BranchesResponse {
     );
 
     const updateBranch = useCallback(
-        async (id: string | number, payload: UpdateBranchPayload): Promise<BranchData> => {
+        async (id: string | number, formData: FormData): Promise<BranchData> => {
             setIsLoading(true);
             setError(null);
             try {
-                const response = await apiClient.put<BranchData>(`/branches/${id}`, payload);
-
-                if (response.success && response.data) {
-                    setBranches((prevBranches) =>
-                        prevBranches.map((branch) => (branch.id === id ? response.data! : branch))
-                    );
-                    return response.data;
-                }
-
-                throw new ApiError(response);
+                const result = await multipartRequest<BranchData>(`/branches/${id}`, formData, "PUT");
+                setBranches((prev) => prev.map((b) => (b.id === id ? result : b)));
+                return result;
             } catch (err) {
-                const errorMessage = err instanceof ApiError ? err.response.message : (err instanceof Error ? err.message : "Failed to update branch");
-                setError(errorMessage);
+                const msg = err instanceof Error ? err.message : "Failed to update branch";
+                setError(msg);
                 throw err;
             } finally {
                 setIsLoading(false);

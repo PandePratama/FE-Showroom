@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { useBranches, BranchData } from "@/hooks/useBranches";
 import DataTable, { ColumnConfig } from "./DataTable";
 import Badge from "../ui/badge/Badge";
@@ -9,6 +10,14 @@ export default function BranchTableGeneric() {
     const { branches, isLoading, error, fetchBranches, deleteBranch } = useBranches();
 
     const columns: ColumnConfig<BranchData>[] = [
+        {
+            key: "image_url",
+            label: "Foto",
+            width: "80px",
+            render: (value: string | null | undefined) => value
+              ? <Image src={value} alt="Foto Showroom" width={60} height={40} className="h-10 w-16 rounded-lg object-cover" unoptimized />
+              : <div className="h-10 w-16 rounded-lg bg-gray-100" />,
+        },
         {
             key: "name",
             label: "Nama Cabang",
